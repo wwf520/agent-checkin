@@ -1,0 +1,13 @@
+[Unit]
+Description=Qoder daily check-in timer (activity refreshes 10:00 UTC+8)
+
+[Timer]
+# 活动每日 10:00(UTC+8)刷新,服务器需为 Asia/Shanghai 时区
+OnCalendar=*-*-* 10:05:00
+RandomizedDelaySec=20min
+# 宕机/关机错过则在下次启动时补跑
+Persistent=true
+Unit=agent-checkin.service
+
+[Install]
+WantedBy=timers.target

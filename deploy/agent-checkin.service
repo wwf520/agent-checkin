@@ -1,0 +1,16 @@
+[Unit]
+Description=Qoder daily check-in (oneshot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=agentcheckin
+Group=agentcheckin
+WorkingDirectory=/opt/agent-checkin
+ExecStart=/opt/agent-checkin/agent-checkin run
+# 单账号最长约 30s,多账号按数量放宽
+TimeoutStartSec=300
+# 程序自身也写日志到 /opt/agent-checkin/logs,目录属于 agentcheckin,无需额外授权
+NoNewPrivileges=true
+PrivateTmp=true

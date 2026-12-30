@@ -1,0 +1,16 @@
+config.json
+state.json
+logs/
+*.log
+__pycache__/
+*.pyc
+build/_work/
+dist/**/config.json
+dist/**/state.json
+dist/**/logs/
+*.exe
+dist/linux/
+dist/windows/*.exe
+build/icon.ico
+.commandcode/
+.workbuddy/

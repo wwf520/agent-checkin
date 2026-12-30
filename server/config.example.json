@@ -1,0 +1,50 @@
+{
+  "$comment": "Qoder 自动签到配置。把本文件复制为 config.json 后填入真实凭证。token 获取方式见 README。字段含敏感凭证,请勿外传此文件。",
+  "accounts": [
+    {
+      "name": "账号1",
+      "enabled": true,
+      "token": "dt-xxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "tokenType": "accessToken",
+      "refreshToken": "drt-xxxxxxxxxxxxxxxxxxxxxxxx(可选,暂未用到)",
+      "userId": "01a25a04-0000-0000-0000-000000000000(可选)",
+      "machineId": "可选,建议填入以模拟客户端指纹",
+      "machineToken": "可选,建议填入",
+      "machineCode": "可选",
+      "machineType": "可选",
+      "clientVersion": "0.6.2"
+    },
+    {
+      "name": "账号2(不需要就删掉)",
+      "enabled": false,
+      "token": "dt-另一个账号的token",
+      "clientVersion": "0.6.2"
+    }
+  ],
+  "notify": {
+    "enabled": false,
+    "type": "serverchan",
+    "$type可选": "serverchan | wecom | telegram | generic",
+    "sendKey": "Server酱 SendKey(仅 serverchan 需要)",
+    "webhook": "企业微信机器人 webhook 或通用 webhook 地址",
+    "botToken": "Telegram bot token(仅 telegram 需要)",
+    "chatId": "Telegram chat id(仅 telegram 需要)"
+  },
+  "workbuddy": {
+    "$comment": "WorkBuddy 每日签到配置。accessToken/refreshToken/uid/domain 来自 WorkBuddy 客户端登录态。",
+    "schedule": {
+      "time": "09:05"
+    },
+    "accounts": [
+      {
+        "name": "WB账号1",
+        "enabled": true,
+        "accessToken": "eyJ...WorkBuddy-accessToken",
+        "refreshToken": "rt-...WorkBuddy-refreshToken(可选,用于自动续期)",
+        "uid": "WorkBuddy 用户 ID(可选,作为 X-User-Id 发送)",
+        "domain": "WorkBuddy 域(可选,作为 X-Domain 发送)",
+        "source": "manual"
+      }
+    ]
+  }
+}
